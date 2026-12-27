@@ -1,0 +1,20 @@
+import React from 'react';
+import { useReveal } from '../hooks/useReveal';
+import { cn } from '../utils/format';
+
+interface RevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: 0 | 1 | 2 | 3 | 4;
+}
+
+export const Reveal: React.FC<RevealProps> = ({ children, className, delay = 0 }) => {
+  const [ref, visible] = useReveal<HTMLDivElement>();
+  const delayClass = delay > 0 ? `reveal-delay-${delay}` : '';
+
+  return (
+    <div ref={ref} className={cn('reveal', delayClass, visible && 'is-visible', className)}>
+      {children}
+    </div>
+  );
+};
