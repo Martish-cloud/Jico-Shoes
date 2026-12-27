@@ -13,6 +13,7 @@
   body {
     overflow-x: hidden;
     min-height: 100vh;
+    background-color: #f7f5f0;
   }
 
   h1,
@@ -30,29 +31,97 @@
 
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f2efe8;
+  background: #101010;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b89246;
+  background: linear-gradient(180deg, #e8ce96 0%, #b89246 100%);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #101010;
+  background: #d4af65;
 }
 
-/* Scroll-triggered reveal animations */
+/* ─── Kinetic Typography Primitives ───────────────────────────────────────── */
+.kt-char,
+.kt-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.85s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.65s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.kt-hidden .kt-char,
+.kt-hidden .kt-word {
+  opacity: 0;
+  transform: translateY(108%) rotateX(-40deg);
+  filter: blur(8px);
+}
+
+.kt-visible .kt-char,
+.kt-visible .kt-word {
+  opacity: 1;
+  transform: translateY(0%) rotateX(0deg);
+  filter: blur(0px);
+}
+
+.kt-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.kt-mask-inner {
+  display: inline-block;
+  transition:
+    transform 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.kt-hidden .kt-mask-inner {
+  opacity: 0;
+  transform: translateY(105%);
+}
+
+.kt-visible .kt-mask-inner {
+  opacity: 1;
+  transform: translateY(0%);
+}
+
+.kt-blur {
+  transition:
+    opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.kt-hidden.kt-blur {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(16px);
+}
+
+.kt-visible.kt-blur {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0px);
+}
+
+/* ─── Scroll-triggered Reveal ─────────────────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .reveal.is-visible {
@@ -73,7 +142,7 @@
   transition-delay: 320ms;
 }
 
-/* Interactive 3D perspective studio container */
+/* ─── 3D Perspective & Depth Surfaces ─────────────────────────────────────── */
 .perspective-stage {
   perspective: 1400px;
 }
@@ -82,24 +151,53 @@
   transform-style: preserve-3d;
 }
 
-/* Subtle gold hairline shimmer */
+.card-depth-media {
+  transform: translateZ(26px);
+}
+
+.card-depth-meta {
+  transform: translateZ(18px);
+}
+
+.card-depth-badge {
+  transform: translateZ(34px);
+}
+
+/* Editorial champagne gold shimmer gradient */
 .gold-shimmer-text {
-  background: linear-gradient(100deg, #b89246 0%, #e6ca8e 40%, #d4af65 65%, #b89246 100%);
-  background-size: 200% auto;
+  background: linear-gradient(100deg, #b89246 0%, #f1dcb0 38%, #d4af65 62%, #b89246 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Subtle hero radial studio spotlight */
-.hero-spotlight {
+/* Subtle obsidian studio hero stage */
+.hero-obsidian-stage {
   background:
-    radial-gradient(circle at 68% 46%, rgba(212, 175, 101, 0.2) 0%, rgba(212, 175, 101, 0.05) 30%, rgba(16, 16, 16, 0) 64%),
-    radial-gradient(circle at 18% 82%, rgba(212, 175, 101, 0.08) 0%, rgba(16, 16, 16, 0) 45%),
-    #101010;
+    radial-gradient(ellipse 60% 55% at 66% 48%, rgba(212, 175, 101, 0.22) 0%, rgba(212, 175, 101, 0.06) 36%, rgba(16, 16, 16, 0) 72%),
+    radial-gradient(ellipse 45% 40% at 14% 84%, rgba(212, 175, 101, 0.09) 0%, rgba(16, 16, 16, 0) 60%),
+    linear-gradient(180deg, #0b0b0b 0%, #101010 55%, #0c0c0c 100%);
 }
 
-/* Hide scrollbars inside horizontal pill rows while keeping scrollability */
+/* Subtle film grain texture overlay (very restrained, GPU friendly) */
+.studio-grain {
+  background-image: radial-gradient(rgba(212, 175, 101, 0.11) 0.5px, transparent 0.5px);
+  background-size: 26px 26px;
+}
+
+/* Subtle outlined monumental watermark text */
+.text-stroke-ivory {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(247, 245, 240, 0.14);
+}
+
+.text-stroke-obsidian {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(16, 16, 16, 0.1);
+}
+
+/* Horizontal scrollbar hide utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -115,9 +213,14 @@
   }
 
   .reveal,
-  .reveal.is-visible {
+  .reveal.is-visible,
+  .kt-hidden .kt-char,
+  .kt-hidden .kt-word,
+  .kt-hidden .kt-mask-inner,
+  .kt-hidden.kt-blur {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 

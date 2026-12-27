@@ -1,14 +1,44 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, Play, Rotate3d, ShoppingBag } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  Activity,
+  ArrowDown,
+  ArrowRight,
+  Box,
+  Image as ImageIcon,
+  Pause,
+  Play,
+  Rotate3d,
+  ShoppingBag,
+} from 'lucide-react';
 import { HERO_SHOWCASE_IDS, getProductById } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { useReducedMotion } from '../hooks/useReveal';
+import { KineticText } from './KineticText';
+import type { ShoeVariantName } from './Shoe3DCanvas';
 import { cn, formatPrice } from '../utils/format';
 
-const HEADLINE_WORDS = ['YOUR STYLE.', 'CRAFT.', 'POISE.', 'PRESENCE.'];
+gsap.registerPlugin(ScrollTrigger);
+
+const LazyShoe3DCanvas = lazy(() => import('./Shoe3DCanvas'));
+
+const HEADLINE_WORDS = ['YOUR STYLE.', 'THE FUTURE.', 'PRECISION.', 'PRESENCE.'];
+
+const VARIANT_OPTIONS: Array<{
+  id: ShoeVariantName;
+  label: string;
+  swatch: string;
+  mood: string;
+}> = [
+  { id: 'midnight', label: 'Midnight', swatch: '#1F2937', mood: 'Obsidian Leather' },
+  { id: 'street', label: 'Street', swatch: '#8B4513', mood: 'Urban Suede' },
+  { id: 'beach', label: 'Beach', swatch: '#E2CFB0', mood: 'Warm Ivory' },
+];
 
 const MARQUEE_ITEMS = [
+  'WebGL PBR 3D Showcase',
   'Oxfords & Derbies',
   'Penny & Bit Loafers',
   'Chelsea & Chukka Boots',
@@ -16,14 +46,16 @@ const MARQUEE_ITEMS = [
   'Performance Runners',
   'Stiletto Pumps',
   'Block-Heel Sandals',
-  'Woven Espadrilles',
+  'Wedges & Espadrilles',
   'Ballet Flats',
-  'Gold-Hardware Loafers',
 ];
 
 export const HeroShowcase: React.FC = () => {
   const { addToCart, openCart } = useStore();
   const reducedMotion = useReducedMotion();
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const scrollProgressRef = useRef<number>(0);
 
   const showcaseProducts = useMemo(
     () =>
@@ -33,302 +65,389 @@ export const HeroShowcase: React.FC = () => {
     [],
   );
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-  const [scrollShift, setScrollShift] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const dragStartRef = useRef<{ x: number; y: number; rotY: number; rotX: number } | null>(null);
-  const heroRef = useRef<HTMLElement>(null);
+  const [mode, setMode] = useState<'3d' | 'gallery'>('3d');
+  const [variant, setVariant] = useState<ShoeVariantName>('midnight');
+  const [autoRotate, setAutoRotate] = useState(true);
+  const [showFps, setShowFps] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [scrollPercent, setScrollPercent] = useState(0);
 
-  const activeProduct = showcaseProducts[activeIndex];
+  const activeProduct =
+    mode === '3d' ? showcaseProducts[0] : showcaseProducts[galleryIndex];
 
-  // Auto cycle showcased footwear unless paused or reduced-motion preferred
-  useEffect(() => {
-    if (!autoPlay || reducedMotion || dragging) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % showcaseProducts.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [autoPlay, reducedMotion, dragging, showcaseProducts.length]);
-
-  // Scroll-responsive subtle turntable shift
+  // Rotate editorial hero descriptor word gently
   useEffect(() => {
     if (reducedMotion) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const y = Math.min(Math.max(window.scrollY, 0), 700);
-        setScrollShift(y / 700);
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-    };
+    const id = window.setInterval(() => {
+      setHeadlineIndex((prev) => (prev + 1) % HEADLINE_WORDS.length);
+    }, 4600);
+    return () => window.clearInterval(id);
   }, [reducedMotion]);
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  // GSAP ScrollTrigger — smooth scroll-controlled 3D turntable rotation (never hijacks scrolling)
+  useEffect(() => {
     if (reducedMotion) return;
-    setDragging(true);
-    setAutoPlay(false);
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragStartRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-      rotY: tilt.rotateY,
-      rotX: tilt.rotateX,
-    };
-  };
+    const el = sectionRef.current;
+    if (!el) return;
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
-    if (dragging && dragStartRef.current) {
-      const dx = e.clientX - dragStartRef.current.x;
-      const dy = e.clientY - dragStartRef.current.y;
-      setTilt({
-        rotateY: Math.max(-22, Math.min(22, dragStartRef.current.rotY + dx * 0.14)),
-        rotateX: Math.max(-14, Math.min(14, dragStartRef.current.rotX - dy * 0.1)),
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.6,
+        onUpdate: (self) => {
+          scrollProgressRef.current = self.progress;
+          setScrollPercent(Math.round(self.progress * 100));
+        },
       });
-      return;
-    }
+    }, el);
 
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rotateX: -py * 10, rotateY: px * 14 });
-  };
-
-  const handlePointerUp = () => {
-    setDragging(false);
-    dragStartRef.current = null;
-  };
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   const handleQuickAdd = () => {
     if (!activeProduct) return;
-    addToCart(activeProduct, activeProduct.sizes[2] ?? activeProduct.sizes[0], activeProduct.colors[0].name, 1);
+    addToCart(
+      activeProduct,
+      activeProduct.sizes[2] ?? activeProduct.sizes[0],
+      activeProduct.colors[0].name,
+      1,
+    );
     openCart();
   };
 
   if (!activeProduct) return null;
 
-  const computedRotateY = reducedMotion ? 0 : tilt.rotateY + (scrollShift - 0.15) * 14;
-  const computedRotateX = reducedMotion ? 0 : tilt.rotateX - scrollShift * 5;
-  const computedTranslateY = reducedMotion ? 0 : -scrollShift * 26;
-
   return (
-    <section ref={heroRef} className="hero-spotlight text-ivory relative overflow-hidden">
-      {/* Subtle architectural hairline grid */}
+    <section
+      ref={sectionRef}
+      className="hero-obsidian-stage text-ivory relative overflow-hidden min-h-[calc(100svh-68px)] flex flex-col justify-between"
+    >
+      {/* Subtle architectural hairline grid & studio dot grain */}
       <div
         className="absolute inset-0 opacity-[0.045] pointer-events-none"
         style={{
           backgroundImage:
             'linear-gradient(to right, #D4AF65 1px, transparent 1px), linear-gradient(to bottom, #D4AF65 1px, transparent 1px)',
-          backgroundSize: '88px 88px',
+          backgroundSize: '96px 96px',
         }}
       />
+      <div className="studio-grain absolute inset-0 opacity-20 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 lg:py-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Editorial Copy */}
-          <div className="lg:col-span-6 space-y-6 sm:space-y-7">
-            <div className="inline-flex items-center gap-3">
-              <span className="h-[1px] w-10 bg-champagne" />
-              <span className="text-[11px] uppercase tracking-[0.3em] text-champagne font-medium">
-                JICO SHOES · Curated Demo Collection
-              </span>
+      {/* Monumental background watermark typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center overflow-hidden"
+      >
+        <span className="font-display text-[22vw] font-semibold uppercase leading-none tracking-[0.08em] text-stroke-ivory whitespace-nowrap">
+          JICO
+        </span>
+      </div>
+
+      {/* Main Stage Grid */}
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6 relative z-10 flex-1 flex items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center w-full">
+          {/* Left: Editorial Kinetic Typography */}
+          <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
+            {/* Step 1: Brand Intro Typewriter */}
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-10 bg-champagne shrink-0" />
+              <KineticText
+                as="span"
+                mode="typewriter"
+                immediate
+                staggerMs={26}
+                text="JICO SHOES // EDITION 2.0"
+                className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-champagne"
+              />
             </div>
 
-            <div className="space-y-1">
-              <h1 className="font-display text-5xl sm:text-6xl xl:text-[78px] font-medium leading-[0.95] tracking-tight text-ivory">
-                STEP INTO
-              </h1>
-              <div className="h-[1.08em] overflow-hidden relative font-display text-5xl sm:text-6xl xl:text-[78px] font-medium italic leading-[1.02]">
-                <span
-                  key={activeIndex}
-                  className="block gold-shimmer-text animate-fade-up"
-                >
-                  {HEADLINE_WORDS[activeIndex]}
-                </span>
+            {/* Step 2: Character-by-character Headline Reveal */}
+            <div className="space-y-0.5">
+              <KineticText
+                as="h1"
+                mode="chars"
+                immediate
+                delayMs={120}
+                staggerMs={32}
+                text="STEP INTO"
+                className="font-display text-5xl sm:text-6xl xl:text-[82px] font-medium leading-[0.94] tracking-tight text-ivory block"
+              />
+              <div className="min-h-[1.08em] font-display text-5xl sm:text-6xl xl:text-[82px] font-medium italic leading-[1.02]">
+                <KineticText
+                  key={headlineIndex}
+                  triggerKey={headlineIndex}
+                  as="span"
+                  mode="chars"
+                  immediate
+                  delayMs={mode === '3d' ? 280 : 80}
+                  staggerMs={28}
+                  text={HEADLINE_WORDS[headlineIndex]}
+                  className="gold-shimmer-text inline-block"
+                />
               </div>
             </div>
 
-            <p className="text-sm sm:text-base text-ivory/75 max-w-lg leading-relaxed font-light">
-              Discover footwear designed to define your everyday confidence. Architectural
-              sneakers, timeless formal leathers, and sculptural heels curated in our obsidian
-              and champagne studio palette.
-            </p>
+            {/* Step 3: Blur-to-sharp Supporting Copy */}
+            <KineticText
+              as="p"
+              mode="blur"
+              immediate
+              delayMs={480}
+              text="Discover footwear designed to define your everyday confidence. Spin our real-time WebGL sneaker in 360°, swap live PBR materials, and explore men’s and women’s luxury silhouettes."
+              className="text-sm sm:text-[15px] text-ivory/75 max-w-md leading-relaxed font-light"
+            />
 
-            {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            {/* Step 6: Staggered CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1 animate-fade-up" style={{ animationDelay: '0.55s' }}>
               <Link
                 to="/men"
-                className="group inline-flex items-center gap-2.5 bg-champagne text-obsidian px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-champagne-light transition-all duration-300 shadow-gold"
+                className="group inline-flex items-center gap-2.5 bg-champagne text-obsidian px-6 py-3.5 text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-champagne-light transition-all duration-300 shadow-gold"
               >
                 Shop Men’s
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/women"
-                className="group inline-flex items-center gap-2.5 border border-ivory/30 text-ivory px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:border-champagne hover:text-champagne transition-all duration-300"
+                className="group inline-flex items-center gap-2.5 border border-ivory/30 text-ivory px-6 py-3.5 text-[11px] uppercase tracking-[0.22em] font-medium hover:border-champagne hover:text-champagne transition-all duration-300"
               >
                 Shop Women’s
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
-            {/* Active Spotlight Metadata */}
-            <div className="pt-4 border-t border-white/10 max-w-lg flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-ivory/45">
-                  Now Featuring · {activeProduct.gender === 'men' ? "Men's" : "Women's"}
-                </p>
-                <p className="font-display text-2xl text-ivory mt-0.5">{activeProduct.name}</p>
-                <p className="text-xs text-champagne font-medium mt-0.5">
-                  {formatPrice(activeProduct.price)}{' '}
-                  <span className="text-ivory/40 font-normal ml-1">(Sample price)</span>
-                </p>
+            {/* Live PBR Material Variant Switcher (3D Mode) */}
+            {mode === '3d' ? (
+              <div className="pt-5 border-t border-white/10 space-y-3 max-w-md">
+                <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.22em] text-ivory/50">
+                  <span>Live GLB Material Variant</span>
+                  <span className="text-champagne">
+                    {VARIANT_OPTIONS.find((v) => v.id === variant)?.mood}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {VARIANT_OPTIONS.map((opt) => {
+                    const active = opt.id === variant;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setVariant(opt.id)}
+                        className={cn(
+                          'flex items-center gap-2 px-3 py-2.5 rounded-lg border text-left transition-all',
+                          active
+                            ? 'border-champagne bg-champagne/15 text-ivory shadow-gold'
+                            : 'border-white/15 bg-white/[0.03] text-ivory/65 hover:border-white/35 hover:text-ivory',
+                        )}
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-white/35 shrink-0"
+                          style={{ backgroundColor: opt.swatch }}
+                        />
+                        <span className="text-[11px] font-medium truncate">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex items-center gap-2">
+            ) : (
+              <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 max-w-md">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-ivory/45">
+                    Studio Reel · {activeProduct.gender}
+                  </p>
+                  <p className="font-display text-2xl text-ivory">{activeProduct.name}</p>
+                  <p className="text-xs text-champagne">{formatPrice(activeProduct.price)} (sample)</p>
+                </div>
                 <button
                   type="button"
                   onClick={handleQuickAdd}
-                  className="inline-flex items-center gap-2 border border-champagne/50 text-champagne px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-champagne hover:text-obsidian transition-colors"
+                  className="inline-flex items-center gap-2 border border-champagne/50 text-champagne px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] hover:bg-champagne hover:text-obsidian transition-colors"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   Add to Bag
                 </button>
-                <Link
-                  to={`/product/${activeProduct.slug}`}
-                  className="text-[11px] uppercase tracking-[0.16em] text-ivory/75 hover:text-champagne underline underline-offset-4 px-2 py-2"
-                >
-                  Details
-                </Link>
               </div>
-            </div>
+            )}
           </div>
 
-          {/* Right Interactive 3D Studio Stage */}
-          <div className="lg:col-span-6 relative">
+          {/* Right: Dominant Interactive 3D Footwear Stage */}
+          <div className="lg:col-span-7 relative order-1 lg:order-2">
+            {/* Ambient pulsing champagne studio halo */}
             <div
-              className="perspective-stage select-none cursor-grab active:cursor-grabbing"
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerLeave={() => {
-                if (!dragging) setTilt({ rotateX: 0, rotateY: 0 });
-              }}
-              aria-label="Interactive footwear studio showcase — drag or move pointer to tilt"
-            >
-              <div
-                className="preserve-3d relative rounded-2xl border border-champagne/20 bg-obsidian/70 overflow-hidden shadow-luxury transition-transform duration-200 ease-out"
-                style={{
-                  transform: `translateY(${computedTranslateY}px) rotateX(${computedRotateX}deg) rotateY(${computedRotateY}deg)`,
-                }}
-              >
-                {/* Studio top metadata */}
-                <div className="flex items-center justify-between px-5 pt-4 pb-2 relative z-20">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-ivory/60">
-                    <Rotate3d className="w-3.5 h-3.5 text-champagne" />
-                    Interactive Studio Tilt · 0{activeIndex + 1} / 0{showcaseProducts.length}
-                  </span>
+              aria-hidden="true"
+              className="absolute inset-8 sm:inset-14 rounded-full bg-champagne/10 blur-3xl animate-pulse-ring pointer-events-none"
+            />
+
+            <div className="relative rounded-2xl border border-champagne/25 bg-void/50 backdrop-blur-sm overflow-hidden shadow-luxury">
+              {/* Top Studio Control Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-white/10 bg-obsidian/70 relative z-20">
+                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-white/[0.05] border border-white/10">
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setAutoPlay((prev) => !prev);
-                    }}
-                    className="p-1.5 rounded-full border border-white/15 text-ivory/70 hover:text-champagne hover:border-champagne/50 transition-colors"
-                    aria-label={autoPlay ? 'Pause showcase rotation' : 'Resume showcase rotation'}
-                  >
-                    {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                  </button>
-                </div>
-
-                {/* Image Display */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  {showcaseProducts.map((product, idx) => (
-                    <img
-                      key={product.id}
-                      src={product.images[0]}
-                      alt={`${product.name} — ${product.subtitle}`}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      draggable={false}
-                      className={cn(
-                        'absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out',
-                        idx === activeIndex
-                          ? 'opacity-100 scale-100'
-                          : 'opacity-0 scale-105 pointer-events-none',
-                      )}
-                    />
-                  ))}
-
-                  {/* Subtle gold ring reflection floor */}
-                  <div
-                    className="absolute inset-x-10 bottom-4 h-[1px] bg-gradient-to-r from-transparent via-champagne/55 to-transparent pointer-events-none"
-                  />
-                </div>
-
-                {/* Honest 3D asset fallback caption */}
-                <div className="px-5 py-3 bg-obsidian/90 border-t border-white/10 flex items-center justify-between text-[10px] tracking-[0.14em] uppercase text-ivory/50">
-                  <span>Drag to tilt · Scroll responsive</span>
-                  <span className="text-champagne/80">GLB 3D slot ready</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Thumbnail Switcher Strip */}
-            <div className="grid grid-cols-4 gap-2.5 sm:gap-3 mt-4">
-              {showcaseProducts.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveIndex(idx);
-                      setAutoPlay(false);
-                    }}
+                    onClick={() => setMode('3d')}
                     className={cn(
-                      'group text-left rounded-lg overflow-hidden border transition-all duration-300 bg-obsidian/80',
-                      isActive
-                        ? 'border-champagne shadow-gold'
-                        : 'border-white/10 hover:border-champagne/40 opacity-75 hover:opacity-100',
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[10px] font-mono uppercase tracking-[0.14em] transition-colors',
+                      mode === '3d'
+                        ? 'bg-champagne text-obsidian font-bold'
+                        : 'text-ivory/65 hover:text-ivory',
                     )}
                   >
-                    <div className="aspect-[4/3] overflow-hidden bg-obsidian">
-                      <img
-                        src={item.images[0]}
-                        alt={item.name}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="px-2 py-1.5 hidden sm:block">
-                      <p className="text-[10px] truncate text-ivory/90 font-medium">
-                        {item.name.split(' ')[0]}
-                      </p>
-                      <p className="text-[9px] text-champagne">{item.category}</p>
-                    </div>
+                    <Box className="w-3 h-3" />
+                    3D Model
                   </button>
-                );
-              })}
+                  <button
+                    type="button"
+                    onClick={() => setMode('gallery')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[10px] font-mono uppercase tracking-[0.14em] transition-colors',
+                      mode === 'gallery'
+                        ? 'bg-champagne text-obsidian font-bold'
+                        : 'text-ivory/65 hover:text-ivory',
+                    )}
+                  >
+                    <ImageIcon className="w-3 h-3" />
+                    Studio Photos
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {mode === '3d' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setShowFps((prev) => !prev)}
+                        className={cn(
+                          'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-[10px] font-mono uppercase tracking-wider transition-colors',
+                          showFps
+                            ? 'border-champagne text-champagne bg-champagne/10'
+                            : 'border-white/15 text-ivory/60 hover:text-ivory',
+                        )}
+                        title="Toggle live WebGL frame-rate readout"
+                      >
+                        <Activity className="w-3 h-3" />
+                        FPS
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAutoRotate((prev) => !prev)}
+                        className="p-1.5 rounded-md border border-white/15 text-ivory/75 hover:border-champagne hover:text-champagne transition-colors"
+                        aria-label={autoRotate ? 'Pause 3D rotation' : 'Resume 3D rotation'}
+                      >
+                        {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Viewport: Live WebGL 3D Canvas OR Studio Gallery */}
+              <div className="relative h-[360px] sm:h-[440px] lg:h-[520px] w-full">
+                {mode === '3d' ? (
+                  <Suspense
+                    fallback={
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-void">
+                        <Rotate3d className="w-6 h-6 text-champagne animate-spin mb-2" />
+                        <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-ivory/60">
+                          Initializing WebGL Studio...
+                        </span>
+                      </div>
+                    }
+                  >
+                    <LazyShoe3DCanvas
+                      variant={variant}
+                      scrollProgressRef={scrollProgressRef}
+                      autoRotate={autoRotate}
+                      showFps={showFps}
+                    />
+                  </Suspense>
+                ) : (
+                  <div className="relative w-full h-full bg-void overflow-hidden">
+                    {showcaseProducts.map((p, idx) => (
+                      <img
+                        key={p.id}
+                        src={p.images[0]}
+                        alt={`${p.name} — ${p.subtitle}`}
+                        className={cn(
+                          'absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out',
+                          idx === galleryIndex
+                            ? 'opacity-100 scale-100'
+                            : 'opacity-0 scale-105 pointer-events-none',
+                        )}
+                      />
+                    ))}
+                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian/90 to-transparent flex items-center justify-between gap-2">
+                      <div className="flex gap-2">
+                        {showcaseProducts.map((p, idx) => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => setGalleryIndex(idx)}
+                            className={cn(
+                              'w-14 aspect-[4/3] rounded border overflow-hidden transition-all',
+                              idx === galleryIndex
+                                ? 'border-champagne scale-105'
+                                : 'border-white/20 opacity-65 hover:opacity-100',
+                            )}
+                          >
+                            <img src={p.images[0]} alt={p.name} className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                      <Link
+                        to={`/product/${activeProduct.slug}`}
+                        className="text-[10px] font-mono uppercase tracking-[0.2em] text-champagne hover:text-ivory underline underline-offset-4"
+                      >
+                        Inspect →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom Telemetry Strip */}
+              <div className="px-4 sm:px-5 py-2.5 border-t border-white/10 bg-obsidian/80 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.16em] text-ivory/50">
+                <span className="inline-flex items-center gap-2">
+                  <Rotate3d className="w-3.5 h-3.5 text-champagne" />
+                  {mode === '3d'
+                    ? 'Drag 360° · Scroll spins model'
+                    : 'Switch back to 3D Model for live WebGL'}
+                </span>
+                <span className="flex items-center gap-3">
+                  <span className="hidden sm:inline text-champagne/80">
+                    Scroll {String(scrollPercent).padStart(2, '0')}%
+                  </span>
+                  <span className="text-ivory/40">3D Asset: Shopify · CC BY 4.0</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Subtle Editorial Marquee */}
-      <div className="border-t border-champagne/20 bg-obsidian/95 py-3 overflow-hidden">
+      {/* Scroll cue */}
+      <div className="relative z-10 pb-3 hidden sm:flex justify-center">
+        <a
+          href="#atelier-manifesto"
+          className="inline-flex flex-col items-center gap-1 text-[10px] font-mono uppercase tracking-[0.24em] text-ivory/45 hover:text-champagne transition-colors"
+        >
+          <span>Scroll Journey</span>
+          <ArrowDown className="w-3.5 h-3.5 animate-bounce text-champagne" />
+        </a>
+      </div>
+
+      {/* Editorial Marquee */}
+      <div className="relative z-10 border-t border-champagne/20 bg-void py-3 overflow-hidden">
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((label, idx) => (
             <span
               key={`${label}-${idx}`}
-              className="mx-6 text-[11px] uppercase tracking-[0.26em] text-ivory/65 inline-flex items-center gap-6 shrink-0"
+              className="mx-7 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.26em] text-ivory/60 inline-flex items-center gap-7 shrink-0"
             >
               <span>{label}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-champagne/60" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-champagne/70" />
             </span>
           ))}
         </div>

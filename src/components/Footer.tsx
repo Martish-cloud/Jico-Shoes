@@ -16,18 +16,16 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-obsidian text-ivory border-t border-champagne/25">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <footer className="bg-void text-ivory border-t border-champagne/25 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <BrandMark variant="light" />
             <p className="text-sm text-ivory/65 leading-relaxed max-w-sm">
-              Premium footwear storefront concept for men and women. All product listings,
-              pricing, stock notes, and checkout steps are editable demo data ready for your
-              live catalogue.
+              Cinematic 3D footwear storefront concept for men and women. All listings, prices,
+              and checkout steps are editable demo data prepared for live inventory.
             </p>
-            <div className="space-y-2 text-xs text-ivory/60">
+            <div className="space-y-2 text-xs text-ivory/55">
               <p className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-champagne" />
                 <span>Showroom address placeholder — update in Footer.tsx</span>
@@ -39,9 +37,8 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Collections */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-[11px] uppercase tracking-[0.24em] text-champagne font-sans font-semibold">
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-champagne">
               Collections
             </h3>
             <ul className="space-y-2.5 text-sm text-ivory/70">
@@ -68,9 +65,8 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* House */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-[11px] uppercase tracking-[0.24em] text-champagne font-sans font-semibold">
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-champagne">
               The House
             </h3>
             <ul className="space-y-2.5 text-sm text-ivory/70">
@@ -81,7 +77,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/contact" className="hover:text-champagne transition-colors">
-                  Contact &amp; Inquiries
+                  Contact &amp; FAQ
                 </Link>
               </li>
               <li>
@@ -97,14 +93,13 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Newsletter Demo */}
           <div className="lg:col-span-4 space-y-4">
-            <h3 className="text-[11px] uppercase tracking-[0.24em] text-champagne font-sans font-semibold">
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.26em] text-champagne">
               Atelier Dispatches (Demo)
             </h3>
             <p className="text-sm text-ivory/65 leading-relaxed">
-              Preview the newsletter capture interface. Submissions remain strictly local in this
-              demo build.
+              Preview the newsletter capture flow. Submissions stay strictly local in browser
+              storage.
             </p>
             <form onSubmit={handleSubscribe} className="flex gap-2">
               <input
@@ -117,7 +112,7 @@ export const Footer: React.FC = () => {
               />
               <button
                 type="submit"
-                className="bg-champagne text-obsidian px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold hover:bg-champagne-light transition-colors inline-flex items-center gap-1.5 shrink-0"
+                className="bg-champagne text-obsidian px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] font-bold hover:bg-champagne-light transition-colors inline-flex items-center gap-1.5 shrink-0"
               >
                 Join
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -126,11 +121,29 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-ivory/45">
+        {/* Monumental editorial brand sign-off */}
+        <div
+          aria-hidden="true"
+          className="mt-14 mb-6 overflow-hidden select-none text-center border-t border-white/10 pt-8"
+        >
+          <span className="font-display text-[13vw] sm:text-[11vw] leading-[0.85] tracking-[0.14em] uppercase text-stroke-ivory block whitespace-nowrap">
+            JICO SHOES
+          </span>
+        </div>
+
+        <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-ivory/45">
           <p>© {new Date().getFullYear()} JICO SHOES. Independent demonstration storefront.</p>
-          <p>
-            Sample pricing &amp; availability shown · No real payments processed · Ready for live
-            inventory integration.
+          <p className="font-mono text-[10px]">
+            3D Shoe Model: MaterialsVariantsShoe.glb © 2021 Shopify (
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-champagne"
+            >
+              CC BY 4.0
+            </a>
+            )
           </p>
         </div>
       </div>

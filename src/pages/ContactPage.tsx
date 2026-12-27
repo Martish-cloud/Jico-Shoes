@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ChevronDown, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { KineticText } from '../components/KineticText';
 import { cn } from '../utils/format';
 
 const FAQS = [
@@ -42,12 +43,24 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="bg-ivory min-h-screen">
-      <section className="bg-obsidian text-ivory border-b border-champagne/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
-            Client Services · Placeholder Info
-          </p>
-          <h1 className="font-display text-4xl sm:text-6xl mt-2">Contact JICO SHOES</h1>
+      <section className="hero-obsidian-stage text-ivory border-b border-champagne/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <KineticText
+            as="p"
+            mode="typewriter"
+            immediate
+            staggerMs={26}
+            text="CLIENT SERVICES // PLACEHOLDER DETAILS"
+            className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-champagne"
+          />
+          <KineticText
+            as="h1"
+            mode="chars"
+            immediate
+            staggerMs={22}
+            text="Contact JICO SHOES"
+            className="font-display text-5xl sm:text-6xl mt-2"
+          />
           <p className="text-sm text-ivory/70 max-w-xl mt-3 leading-relaxed">
             Use this contact page structure for showroom directions, wholesale inquiries, and
             sizing assistance once your official contact details are supplied.

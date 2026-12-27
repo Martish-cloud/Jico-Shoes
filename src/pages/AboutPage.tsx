@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Layers, Palette, ShieldCheck } from 'lucide-react';
 import { MENS_CATEGORIES, WOMENS_CATEGORIES } from '../data/categories';
 import { Reveal } from '../components/Reveal';
+import { KineticText } from '../components/KineticText';
 
 const PILLARS = [
   {
@@ -34,13 +35,22 @@ export const AboutPage: React.FC = () => {
       <section className="bg-obsidian text-ivory border-b border-champagne/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
-              About JICO SHOES
-            </p>
-            <h1 className="font-display text-5xl sm:text-6xl leading-[1.02]">
-              Crafted Presence,{' '}
-              <span className="italic text-champagne">Everyday Confidence.</span>
-            </h1>
+            <KineticText
+              as="p"
+              mode="typewriter"
+              immediate
+              staggerMs={26}
+              text="ABOUT // JICO SHOES ATELIER"
+              className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-champagne"
+            />
+            <KineticText
+              as="h1"
+              mode="chars"
+              immediate
+              staggerMs={22}
+              text="Crafted Presence, Everyday Confidence."
+              className="font-display text-5xl sm:text-6xl leading-[1.02]"
+            />
             <p className="text-sm sm:text-base text-ivory/75 leading-relaxed max-w-xl">
               JICO SHOES is positioned as a refined footwear destination spanning tailored
               men’s leathers, modern minimalist sneakers, and architectural women’s heels and

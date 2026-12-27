@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Heart, Minus, Plus, ShieldAlert, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, Box, Check, Heart, Image as ImageIcon, Minus, Plus, Rotate3d, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { PRODUCTS, getProductBySlug } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
+import { KineticText } from '../components/KineticText';
+import type { ShoeVariantName } from '../components/Shoe3DCanvas';
 import { availabilityLabel, cn, formatPrice } from '../utils/format';
+
+const LazyShoe3DCanvas = lazy(() => import('../components/Shoe3DCanvas'));
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -17,6 +21,10 @@ export const ProductDetailPage: React.FC = () => {
   const [quantity, setQuantity] = useState(1);
   const [zoomOrigin, setZoomOrigin] = useState('50% 50%');
   const [zoomed, setZoomed] = useState(false);
+  const [view3D, setView3D] = useState(false);
+  const [modelVariant, setModelVariant] = useState<ShoeVariantName>('midnight');
+
+  const supports3D = product?.id === 'jc-m-001';
 
   useEffect(() => {
     if (product) {
@@ -24,6 +32,7 @@ export const ProductDetailPage: React.FC = () => {
       setSelectedColorIdx(0);
       setSelectedSize(product.sizes[Math.min(2, product.sizes.length - 1)] ?? product.sizes[0]);
       setQuantity(1);
+      setView3D(false);
     }
   }, [product]);
 
@@ -91,27 +100,93 @@ export const ProductDetailPage: React.FC = () => {
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Gallery */}
+          {/* Gallery + Optional Interactive 3D View */}
           <div className="lg:col-span-7 space-y-4">
-            <div
-              onMouseEnter={() => setZoomed(true)}
-              onMouseLeave={() => setZoomed(false)}
-              onMouseMove={handleZoomMove}
-              className="relative aspect-[4/3] bg-white rounded-2xl overflow-hidden border border-stonebg cursor-zoom-in"
-            >
-              <img
-                src={mainSrc}
-                alt={`${product.name} — ${activeColor?.name ?? ''}`}
-                style={{
-                  transformOrigin: zoomOrigin,
-                  transform: zoomed ? 'scale(1.55)' : 'scale(1)',
-                }}
-                className="w-full h-full object-cover transition-transform duration-200 ease-out"
-              />
-              <span className="absolute bottom-3 right-3 bg-obsidian/75 text-ivory/85 text-[10px] uppercase tracking-widest px-2.5 py-1 rounded backdrop-blur-sm pointer-events-none">
-                Hover to zoom
-              </span>
-            </div>
+            {supports3D && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-stonebg">
+                  <button
+                    type="button"
+                    onClick={() => setView3D(false)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[10px] font-mono uppercase tracking-[0.16em] transition-colors',
+                      !view3D ? 'bg-obsidian text-champagne font-bold' : 'text-charcoal/70 hover:text-obsidian',
+                    )}
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    Studio Gallery
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setView3D(true)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[10px] font-mono uppercase tracking-[0.16em] transition-colors',
+                      view3D ? 'bg-obsidian text-champagne font-bold' : 'text-charcoal/70 hover:text-obsidian',
+                    )}
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    Interactive 3D
+                  </button>
+                </div>
+
+                {view3D && (
+                  <div className="flex items-center gap-1.5">
+                    {(['midnight', 'street', 'beach'] as const).map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={() => setModelVariant(v)}
+                        className={cn(
+                          'px-2.5 py-1 rounded border text-[10px] font-mono uppercase tracking-wider transition-colors',
+                          modelVariant === v
+                            ? 'bg-obsidian text-champagne border-obsidian'
+                            : 'bg-white text-charcoal border-stonebg hover:border-obsidian',
+                        )}
+                      >
+                        {v}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {view3D && supports3D ? (
+              <div className="relative aspect-[4/3] hero-obsidian-stage rounded-2xl overflow-hidden border border-champagne/30 shadow-luxury">
+                <Suspense
+                  fallback={
+                    <div className="w-full h-full flex flex-col items-center justify-center text-champagne">
+                      <Rotate3d className="w-6 h-6 animate-spin mb-2" />
+                      <span className="font-mono text-[10px] uppercase tracking-widest">
+                        Loading WebGL 3D View...
+                      </span>
+                    </div>
+                  }
+                >
+                  <LazyShoe3DCanvas variant={modelVariant} autoRotate />
+                </Suspense>
+              </div>
+            ) : (
+              <div
+                onMouseEnter={() => setZoomed(true)}
+                onMouseLeave={() => setZoomed(false)}
+                onMouseMove={handleZoomMove}
+                className="relative aspect-[4/3] bg-white rounded-2xl overflow-hidden border border-stonebg cursor-zoom-in"
+              >
+                <img
+                  src={mainSrc}
+                  alt={`${product.name} — ${activeColor?.name ?? ''}`}
+                  style={{
+                    transformOrigin: zoomOrigin,
+                    transform: zoomed ? 'scale(1.55)' : 'scale(1)',
+                  }}
+                  className="w-full h-full object-cover transition-transform duration-200 ease-out"
+                />
+                <span className="absolute bottom-3 right-3 bg-obsidian/75 text-ivory/85 font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded backdrop-blur-sm pointer-events-none">
+                  Hover to zoom
+                </span>
+              </div>
+            )}
 
             {galleryImages.length > 1 && (
               <div className="flex gap-3 overflow-x-auto no-scrollbar">
@@ -145,9 +220,16 @@ export const ProductDetailPage: React.FC = () => {
                   {status.label}
                 </span>
               </div>
-              <h1 className="font-display text-4xl sm:text-5xl text-obsidian leading-tight">
-                {product.name}
-              </h1>
+              <KineticText
+                key={product.id}
+                triggerKey={product.id}
+                as="h1"
+                mode="chars"
+                immediate
+                staggerMs={18}
+                text={product.name}
+                className="font-display text-4xl sm:text-5xl text-obsidian leading-tight"
+              />
               <p className="text-sm text-charcoal/70">{product.subtitle}</p>
               <div className="flex items-baseline gap-3 pt-2">
                 <span className="text-2xl font-semibold text-obsidian">

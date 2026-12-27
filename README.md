@@ -1,39 +1,46 @@
-# JICO SHOES — Premium Footwear E-Commerce Storefront (Demo)
+# JICO SHOES 2.0 — Cinematic 3D Footwear E-Commerce Storefront
 
-A complete, responsive React + TypeScript + Tailwind CSS (v3.4+) e-commerce storefront concept for **JICO SHOES**, designed around deep obsidian black (`#101010`), champagne gold (`#D4AF65`), warm ivory (`#F7F5F0`), crisp white (`#FFFFFF`), and charcoal typography (`#252525`).
+A complete, responsive React + TypeScript + Tailwind CSS (v3.4+) storefront powered by **Three.js WebGL 2 PBR rendering**, **GSAP ScrollTrigger choreography**, and a bespoke **kinetic typography engine**.
 
-> **Note:** This is a separate project independent of any other repository. All products, prices, sizes, availability badges, newsletter signups, contact submissions, and checkout orders are clearly identified **demo data** stored locally in browser `localStorage`.
+- **Live Deployment:** https://jicoshoes.zynova.co.in/ (Vercel auto-deploy from `main`)
+- **Repository:** https://github.com/Martish-cloud/Jico-Shoes
 
----
-
-## Pages Included
-
-- `/` — Home page (cinematic dark hero with interactive pointer/drag tilt & scroll-linked motion, dynamic headline words, dual Men/Women editorial split, Featured Showcase, 10-family Category Showcase, New Arrivals, Atelier editorial banner, Best Sellers demo section)
-- `/men` — Men’s collection with search, category family filter, price filter, EU size filter, sorting, and 60-style reference guide
-- `/women` — Women’s collection with search, category family filter, price filter, EU size filter, sorting, and 50-style reference guide
-- `/shop` — Full catalogue with department filter (`All` / `Men` / `Women`) and all search/filter/sort tools
-- `/product/:slug` — Product detail page with image gallery, hover zoom, colour-linked imagery, size & quantity selectors, highlights/specs, wishlist toggle, and related items
-- `/cart` — Full-page shopping bag view with quantity controls, subtotal, demo free-shipping progress, and summary
-- `/wishlist` — Locally persisted saved wishlist
-- `/checkout` — Non-transactional checkout demonstration (no real card collection or billing)
-- `/about` — Brand identity, palette swatches, architecture pillars, and full style taxonomy
-- `/contact` — Demo inquiry form, placeholder contact info, and interactive FAQ
+> **Note:** All product names, prices, stock badges, newsletter captures, contact submissions, and checkout orders are clearly identified **demo data** stored locally in browser `localStorage`. Zero ZYNOVA files are modified.
 
 ---
 
-## Pending Integrations (Manual Actions Needed Before Production)
+## What's New in 2.0
 
-### 1. Header.design Ready-Made Header (`src/components/JicoShoes.tsx`)
+1. **True WebGL 3D Sneaker Hero (`src/components/Shoe3DCanvas.tsx`)**
+   - Loads the genuine binary glTF asset `public/models/MaterialsVariantsShoe.glb` (7.47 MB, **CC BY 4.0**, © 2021 Shopify via Khronos `glTF-Sample-Assets`).
+   - Native **`KHR_materials_variants`** live PBR finish switcher: **Midnight**, **Street**, and **Beach**.
+   - Studio `RoomEnvironment` PBR reflections, ACES Filmic tone mapping, warm champagne key/rim lighting, soft shadow catcher, ambient champagne motes, damped 360° `OrbitControls` (zoom disabled so scrolling stays natural), live byte-percentage loader, offscreen/hidden-tab pause, optional **FPS meter toggle**, and automatic WebGL fallback.
+   - Scroll-controlled 3D turntable rotation driven by **GSAP ScrollTrigger** via mutable ref (zero React re-renders per frame).
 
-The previously provided URL returned `HTTP 404 Not Found` (`This link is no longer valid`). Per project requirements, a homemade replacement was **not** disguised as the Header.design component. Instead, `src/components/HeaderSlot.tsx` provides a clearly labelled temporary utility navigation bar so routing, search, wishlist, and bag work seamlessly.
+2. **Kinetic Typography Engine (`src/components/KineticText.tsx`)**
+   - Character-by-character reveals (`chars`), word-by-word masked staggers (`words`), typewriter index labels (`typewriter`), clip-path curtain reveals (`mask`), and optical blur-to-sharp transitions (`blur`).
+   - Fully accessible (`aria-label`) and degrades instantly under `prefers-reduced-motion`.
 
-Once you obtain a valid footwear `.tsx` source from Header.design:
-1. Save the file unmodified as `src/components/JicoShoes.tsx`.
-2. Open `src/components/HeaderSlot.tsx` and wire in `import JicoShoes from './JicoShoes';`.
+3. **3D Perspective Depth Product Cards (`src/components/ProductCard.tsx`)**
+   - True `preserve-3d` Z-depth separation (media, badges, metadata), cursor-following champagne specular sheen, colour-swatch crossfade, hover EU size selector, heart pop feedback, and mobile touch controls.
 
-### 2. Node.js LTS & Build Verification
+4. **9-Scene Cinematic Scroll Storytelling (`src/pages/HomePage.tsx`)**
+   - True 3D Hero → Oversized Parallax Manifesto (`ATELIER`) → Dual Collection Portals → Immersive Dark `FeaturedSpotlight` → Scroll-linked `HorizontalShowcase` reel → 10-Family Category Matrix → 3D Card Grid → Parallax Dark Craftsmanship Atelier Scene → Best Sellers (Demo).
 
-Run after installing Node.js LTS (and confirming `node -v` and `npm -v` work on `PATH`):
+5. **Product Detail 3D Toggle & Vercel SPA Routing**
+   - `Aurum Obsidian Sneaker` (`/product/aurum-obsidian-sneaker`) includes a live **Interactive 3D** gallery mode with `midnight` / `street` / `beach` finish switching.
+   - `vercel.json` configures SPA rewrites and immutable cache headers for `/models/*` and `/images/*`.
+
+---
+
+## 3D Model Attribution
+
+See [public/models/ATTRIBUTION.md](public/models/ATTRIBUTION.md).
+- **`MaterialsVariantsShoe.glb`** — © 2021 Shopify, licensed under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/).
+
+---
+
+## Local Development
 
 ```bash
 npm install
@@ -42,19 +49,4 @@ npm run build
 npm run dev
 ```
 
-### 3. Product Data & Real Photography
-
-- All demo products live in one centralized file: `src/data/products.ts`
-- All category families live in: `src/data/categories.ts`
-- Replace studio images inside `public/images/` and update the `images` array in `src/data/products.ts`
-- Hero interactive 3D tilt (`src/components/HeroShowcase.tsx`) uses high-resolution photography with honest labelling; swap in a `<model-viewer>` / Three.js `.glb` model whenever a 3D shoe file is available.
-
-### 4. GitHub Push
-
-Local Git is initialized on branch `main` with `origin` pointing to `https://github.com/Martish-cloud/Jico-Shoes.git`. No commit or push has been made yet so untested/incomplete code is never pushed. After verifying `npm install`, `npm run build`, and Header.design integration:
-
-```bash
-git add .
-git commit -m "feat: build JICO SHOES premium footwear e-commerce platform"
-git push -u origin main
-```
+*(Pending optional integration: drop a valid footwear Header.design `.tsx` file at `src/components/JicoShoes.tsx` and wire it in `src/components/HeaderSlot.tsx`.)*

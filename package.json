@@ -1,8 +1,8 @@
 {
   "name": "jico-shoes",
   "private": true,
-  "version": "1.0.0",
-  "description": "JICO SHOES — Premium Footwear E-Commerce Storefront (Demo Catalogue)",
+  "version": "2.0.0",
+  "description": "JICO SHOES 2.0 — Cinematic 3D Premium Footwear E-Commerce Storefront (Demo Catalogue)",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,14 +11,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "gsap": "^3.12.7",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.1"
+    "react-router-dom": "^6.28.1",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",

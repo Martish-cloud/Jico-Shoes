@@ -4,6 +4,7 @@ import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { ALL_CATEGORIES, MENS_CATEGORIES, WOMENS_CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
+import { KineticText } from '../components/KineticText';
 import { Gender, SortOption } from '../types';
 import { cn } from '../utils/format';
 
@@ -260,14 +261,41 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ scope }) => {
 
   return (
     <div className="bg-ivory min-h-screen">
-      {/* Dark Collection Banner */}
-      <section className="bg-obsidian text-ivory border-b border-champagne/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-champagne">
-            JICO SHOES · Sample Catalogue
-          </p>
-          <h1 className="font-display text-4xl sm:text-6xl mt-2">{heading}</h1>
-          <p className="text-sm text-ivory/70 max-w-2xl mt-3 leading-relaxed">{subheading}</p>
+      {/* Dark Cinematic Collection Banner */}
+      <section className="hero-obsidian-stage text-ivory border-b border-champagne/25 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -right-4 bottom-0 font-display text-[18vw] leading-[0.78] uppercase text-stroke-ivory whitespace-nowrap"
+        >
+          {scope === 'men' ? 'MENS' : scope === 'women' ? 'WOMENS' : 'ARCHIVE'}
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative z-10">
+          <KineticText
+            as="p"
+            mode="typewriter"
+            immediate
+            staggerMs={24}
+            text={`JICO SHOES // ${scope === 'men' ? '01 MENS EDITION' : scope === 'women' ? '02 WOMENS EDITION' : 'FULL CATALOGUE'}`}
+            className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-champagne"
+          />
+          <KineticText
+            key={heading}
+            triggerKey={heading}
+            as="h1"
+            mode="chars"
+            immediate
+            staggerMs={24}
+            text={heading}
+            className="font-display text-5xl sm:text-7xl mt-2 leading-none"
+          />
+          <KineticText
+            as="p"
+            mode="blur"
+            immediate
+            delayMs={260}
+            text={subheading}
+            className="text-sm text-ivory/75 max-w-2xl mt-4 leading-relaxed"
+          />
         </div>
       </section>
 
