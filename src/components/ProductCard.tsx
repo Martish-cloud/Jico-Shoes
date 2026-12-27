@@ -151,7 +151,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Floating Desktop Quick Add Bar */}
-        <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-obsidian/92 via-obsidian/70 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 hidden sm:flex items-center justify-between gap-2 z-10">
+        <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300 hidden sm:flex items-center justify-between gap-2 z-10">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {product.sizes.slice(0, 5).map((sz) => (
               <button

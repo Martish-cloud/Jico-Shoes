@@ -51,8 +51,8 @@ export const HeaderSlot: React.FC = () => {
         className={cn(
           'sticky top-0 z-40 w-full transition-all duration-300 border-b',
           scrolled
-            ? 'bg-void/92 backdrop-blur-xl border-champagne/25 shadow-luxury'
-            : 'bg-obsidian/95 backdrop-blur-md border-white/10',
+            ? 'bg-obsidian/95 backdrop-blur-xl border-champagne/30 shadow-luxury'
+            : 'bg-obsidian border-white/10',
         )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">

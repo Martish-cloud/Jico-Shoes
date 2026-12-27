@@ -185,7 +185,7 @@ export const HeroShowcase: React.FC = () => {
                   delayMs={mode === '3d' ? 280 : 80}
                   staggerMs={28}
                   text={HEADLINE_WORDS[headlineIndex]}
-                  className="gold-shimmer-text inline-block"
+                  className="text-champagne-light drop-shadow-[0_0_28px_rgba(212,175,101,0.32)] inline-block"
                 />
               </div>
             </div>
