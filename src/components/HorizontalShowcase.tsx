@@ -59,18 +59,18 @@ export const HorizontalShowcase: React.FC<HorizontalShowcaseProps> = ({ products
   return (
     <section
       ref={sectionRef}
-      className="bg-ivory py-20 sm:py-24 overflow-hidden border-b border-stonebg"
+      className="bg-cream py-20 sm:py-24 overflow-hidden border-b border-cream-dark"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-champagne-muted">
+          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-forest">
             04 // Horizontal Reel · Fresh Drops
           </p>
           <KineticText
             as="h2"
             mode="words"
             text="New Arrivals Showcase"
-            className="font-display text-4xl sm:text-5xl text-obsidian mt-1"
+            className="font-display text-4xl sm:text-5xl text-burgundy mt-1"
           />
         </div>
 
@@ -78,7 +78,7 @@ export const HorizontalShowcase: React.FC<HorizontalShowcaseProps> = ({ products
           <button
             type="button"
             onClick={() => scrollRail(-1)}
-            className="w-10 h-10 rounded-full border border-obsidian/20 text-obsidian hover:bg-obsidian hover:text-champagne flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-full border border-forest/35 text-forest hover:bg-forest hover:text-cream flex items-center justify-center transition-colors"
             aria-label="Scroll new arrivals left"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -86,14 +86,14 @@ export const HorizontalShowcase: React.FC<HorizontalShowcaseProps> = ({ products
           <button
             type="button"
             onClick={() => scrollRail(1)}
-            className="w-10 h-10 rounded-full border border-obsidian/20 text-obsidian hover:bg-obsidian hover:text-champagne flex items-center justify-center transition-colors"
+            className="w-10 h-10 rounded-full border border-forest/35 text-forest hover:bg-forest hover:text-cream flex items-center justify-center transition-colors"
             aria-label="Scroll new arrivals right"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
           <Link
             to="/shop?filter=new"
-            className="ml-2 text-xs font-mono uppercase tracking-[0.18em] text-obsidian hover:text-champagne-dark underline underline-offset-4"
+            className="ml-2 text-xs font-mono uppercase tracking-[0.18em] text-burgundy hover:text-forest underline underline-offset-4 font-bold"
           >
             All New
           </Link>

@@ -123,17 +123,17 @@ export const CheckoutPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-ivory min-h-screen py-12 sm:py-16">
+    <div className="bg-cream min-h-screen py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8 space-y-3">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-champagne-muted">
-            Interactive Walkthrough
+          <p className="text-[11px] uppercase tracking-[0.28em] text-forest font-mono font-bold">
+            JICO SHOES · Interactive Walkthrough
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl text-obsidian">Checkout Demonstration</h1>
-          <div className="bg-obsidian text-ivory border border-champagne/30 rounded-lg px-4 py-3 text-xs flex items-start gap-2.5 max-w-3xl">
-            <AlertTriangle className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
-            <p className="text-ivory/85">
-              This is a <strong className="text-champagne">non-transactional demo checkout</strong>.
+          <h1 className="font-display text-4xl sm:text-5xl text-burgundy">Checkout Demonstration</h1>
+          <div className="bg-forest text-cream border border-sage/30 rounded-lg px-4 py-3 text-xs flex items-start gap-2.5 max-w-3xl">
+            <AlertTriangle className="w-4 h-4 text-champagne-light shrink-0 mt-0.5" />
+            <p className="text-cream/90">
+              This is a <strong className="text-champagne-light">non-transactional demo checkout</strong>.
               No card numbers are collected, no real payments are processed, and no real orders are
               sent. Payment provider integration (e.g., Stripe / Razorpay) can be wired into this
               step later.
@@ -278,8 +278,8 @@ export const CheckoutPage: React.FC = () => {
                       className={cn(
                         'p-4 border rounded-lg text-left transition-all flex flex-col gap-2',
                         paymentMethod === id
-                          ? 'bg-obsidian text-champagne border-obsidian'
-                          : 'bg-ivory/40 text-charcoal border-stonebg hover:border-obsidian',
+                          ? 'bg-forest text-cream border-forest'
+                          : 'bg-ivory/60 text-charcoal border-cream-dark hover:border-forest',
                       )}
                     >
                       <Icon className="w-4 h-4" />
@@ -343,7 +343,7 @@ export const CheckoutPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-obsidian text-champagne text-xs uppercase tracking-[0.22em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors"
+                  className="w-full py-4 bg-burgundy text-cream text-xs uppercase tracking-[0.22em] font-semibold hover:bg-burgundy-dark transition-colors shadow-burgundy"
                 >
                   Place Demo Order
                 </button>

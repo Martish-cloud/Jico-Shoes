@@ -11,14 +11,14 @@ export const CartPage: React.FC = () => {
   const total = cartSubtotal + shipping;
 
   return (
-    <div className="bg-ivory min-h-screen py-12 sm:py-16">
+    <div className="bg-cream min-h-screen py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stonebg pb-6">
+        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-cream-dark pb-6">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-champagne-muted">
-              Shopping Bag · Demo Mode
+            <p className="text-[11px] uppercase tracking-[0.28em] text-forest font-mono font-bold">
+              JICO SHOES · Shopping Bag · Demo Mode
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl text-obsidian mt-1">Your Bag</h1>
+            <h1 className="font-display text-4xl sm:text-5xl text-burgundy mt-1">Your Bag</h1>
           </div>
           {cart.length > 0 && (
             <button
@@ -150,7 +150,7 @@ export const CartPage: React.FC = () => {
                 </p>
                 <Link
                   to="/checkout"
-                  className="w-full py-3.5 bg-obsidian text-champagne text-xs uppercase tracking-[0.22em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-3.5 bg-burgundy text-cream text-xs uppercase tracking-[0.22em] font-semibold hover:bg-burgundy-dark transition-colors flex items-center justify-center gap-2 shadow-burgundy"
                 >
                   Proceed to Demo Checkout
                   <ArrowRight className="w-4 h-4" />

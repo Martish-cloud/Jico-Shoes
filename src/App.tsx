@@ -23,7 +23,7 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <StoreProvider>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-ivory text-obsidian">
+        <div className="min-h-screen flex flex-col bg-cream text-charcoal">
           <HeaderSlot />
           <main className="flex-1">
             <Routes>

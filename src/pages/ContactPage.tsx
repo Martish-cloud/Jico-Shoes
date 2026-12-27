@@ -42,16 +42,16 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-ivory min-h-screen">
-      <section className="hero-obsidian-stage text-ivory border-b border-champagne/25">
+    <div className="bg-cream min-h-screen">
+      <section className="atelier-forest-stage text-cream border-b border-champagne/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <KineticText
             as="p"
             mode="typewriter"
             immediate
             staggerMs={26}
-            text="CLIENT SERVICES // PLACEHOLDER DETAILS"
-            className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-champagne"
+            text="JICO SHOES // CLIENT SERVICES"
+            className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-champagne-light"
           />
           <KineticText
             as="h1"
@@ -147,7 +147,7 @@ export const ContactPage: React.FC = () => {
 
             <button
               type="submit"
-              className="bg-obsidian text-champagne px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors"
+              className="bg-burgundy text-cream px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-burgundy-dark transition-colors shadow-burgundy"
             >
               Send Demo Message
             </button>
@@ -156,8 +156,8 @@ export const ContactPage: React.FC = () => {
 
         {/* Contact Placeholders & FAQ */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-obsidian text-ivory rounded-2xl p-6 sm:p-7 space-y-5 border border-champagne/25">
-            <h2 className="font-display text-3xl text-champagne">Direct Channels</h2>
+          <div className="bg-burgundy text-cream rounded-2xl p-6 sm:p-7 space-y-5 border border-champagne/30 shadow-burgundy">
+            <h2 className="font-display text-3xl text-champagne-light">Direct Channels</h2>
             <p className="text-xs text-ivory/55">
               Replace the placeholder details below in <code className="text-ivory/80">src/pages/ContactPage.tsx</code>.
             </p>

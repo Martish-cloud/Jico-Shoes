@@ -149,49 +149,49 @@ export const Shoe3DCanvas: React.FC<Shoe3DCanvasProps> = ({
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    // 4. Studio Lighting (Warm Champagne Key + Cool Ivory Fill + Gold Rim)
-    const ambientLight = new THREE.AmbientLight('#f7f5f0', 0.35);
+    // 4. Studio Lighting (Warm Cream Key + Soft Sage Fill + Muted Gold & Burgundy Rim)
+    const ambientLight = new THREE.AmbientLight('#fbf8f2', 0.42);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight('#ffe6b8', 2.6);
+    const keyLight = new THREE.DirectionalLight('#fff0d8', 2.6);
     keyLight.position.set(4.2, 5.2, 4.0);
     keyLight.castShadow = !isNarrow;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.bias = -0.0004;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#e8eef7', 1.1);
+    const fillLight = new THREE.DirectionalLight('#dce5d9', 1.25);
     fillLight.position.set(-4.0, 2.0, 2.5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight('#d4af65', 2.2);
+    const rimLight = new THREE.DirectionalLight('#b99a62', 2.35);
     rimLight.position.set(-2.5, 3.0, -4.5);
     scene.add(rimLight);
 
-    const underGlow = new THREE.PointLight('#d4af65', 1.6, 6);
-    underGlow.position.set(0, -1.35, 0.6);
+    const underGlow = new THREE.PointLight('#702638', 2.2, 7);
+    underGlow.position.set(0, -1.3, 0.8);
     scene.add(underGlow);
 
     // 5. Architectural Pedestal Ring & Soft Shadow Catcher
     const pedestalGroup = new THREE.Group();
     pedestalGroup.position.y = -0.82;
 
-    const ringGeo = new THREE.RingGeometry(1.18, 1.21, 96);
+    const ringGeo = new THREE.RingGeometry(1.18, 1.215, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#d4af65',
+      color: '#b99a62',
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.42,
       side: THREE.DoubleSide,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = -Math.PI / 2;
     pedestalGroup.add(ringMesh);
 
-    const outerRingGeo = new THREE.RingGeometry(1.52, 1.535, 96);
+    const outerRingGeo = new THREE.RingGeometry(1.52, 1.54, 96);
     const outerRingMat = new THREE.MeshBasicMaterial({
-      color: '#f7f5f0',
+      color: '#f4ebdd',
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.16,
       side: THREE.DoubleSide,
     });
     const outerRingMesh = new THREE.Mesh(outerRingGeo, outerRingMat);
@@ -219,10 +219,10 @@ export const Shoe3DCanvas: React.FC<Shoe3DCanvasProps> = ({
     const moteGeo = new THREE.BufferGeometry();
     moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
     const moteMat = new THREE.PointsMaterial({
-      color: '#e8ce96',
+      color: '#d3ba8a',
       size: 0.028,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.45,
       depthWrite: false,
     });
     const motes = new THREE.Points(moteGeo, moteMat);
@@ -555,23 +555,23 @@ export const Shoe3DCanvas: React.FC<Shoe3DCanvasProps> = ({
     >
       {/* Instant visual backdrop while the 7.47 MB GLB downloads */}
       {!loaded && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-void/90 backdrop-blur-sm transition-opacity duration-500">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-burgundy-deep/95 backdrop-blur-sm transition-opacity duration-500">
           <img
             src="/images/hero-sneaker.jpg"
-            alt="Loading interactive 3D sneaker"
+            alt="Loading JICO SHOES interactive 3D sneaker"
             className="w-2/3 max-w-sm opacity-40 object-contain mb-6"
           />
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.26em] text-champagne mb-3">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.26em] text-champagne-light mb-3">
             <Rotate3d className="w-3.5 h-3.5 animate-spin" />
-            Loading WebGL 3D Asset · {progress}%
+            JICO SHOES · Loading 3D Asset · {progress}%
           </div>
-          <div className="w-52 h-[2px] bg-white/10 overflow-hidden rounded-full">
+          <div className="w-52 h-[2px] bg-cream/15 overflow-hidden rounded-full">
             <div
               className="h-full bg-champagne transition-all duration-200"
               style={{ width: `${Math.max(progress, 6)}%` }}
             />
           </div>
-          <p className="text-[9px] font-mono text-ivory/40 uppercase tracking-widest mt-3">
+          <p className="text-[9px] font-mono text-cream/50 uppercase tracking-widest mt-3">
             MaterialsVariantsShoe.glb · CC BY 4.0 Shopify
           </p>
         </div>
@@ -581,12 +581,12 @@ export const Shoe3DCanvas: React.FC<Shoe3DCanvasProps> = ({
       {loaded && (
         <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2">
           {showFps && fps !== null && (
-            <span className="bg-obsidian/80 border border-champagne/30 px-2.5 py-1 text-[10px] font-mono text-champagne backdrop-blur-sm">
+            <span className="bg-burgundy-deep/85 border border-champagne/40 px-2.5 py-1 text-[10px] font-mono text-champagne-light backdrop-blur-sm">
               {fps} FPS
             </span>
           )}
-          <span className="bg-obsidian/70 border border-white/15 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-ivory/75 backdrop-blur-sm inline-flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-champagne" />
+          <span className="bg-forest-deep/85 border border-sage/30 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-cream backdrop-blur-sm inline-flex items-center gap-1.5">
+            <Sparkles className="w-3 h-3 text-champagne-light" />
             Live 3D GLB
           </span>
         </div>

@@ -153,8 +153,8 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ scope }) => {
                 className={cn(
                   'px-3.5 py-1.5 text-xs border transition-colors capitalize',
                   genderFilter === g
-                    ? 'bg-obsidian text-champagne border-obsidian'
-                    : 'bg-white text-charcoal border-stonebg hover:border-obsidian',
+                    ? 'bg-burgundy text-cream border-burgundy'
+                    : 'bg-ivory text-charcoal border-cream-dark hover:border-burgundy',
                 )}
               >
                 {g === 'all' ? 'All' : g}
@@ -177,8 +177,8 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ scope }) => {
               className={cn(
                 'text-left px-3 py-2 text-xs rounded-sm transition-colors flex items-center justify-between',
                 categoryGroup === cat
-                  ? 'bg-obsidian text-champagne font-medium'
-                  : 'text-charcoal hover:bg-stonebg/60',
+                  ? 'bg-forest text-cream font-medium'
+                  : 'text-charcoal hover:bg-sage/60',
               )}
             >
               <span>{cat}</span>
@@ -224,8 +224,8 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ scope }) => {
               className={cn(
                 'min-w-[38px] h-8 px-2 text-xs border transition-colors',
                 sizeFilter === sz
-                  ? 'bg-obsidian text-champagne border-obsidian'
-                  : 'bg-white text-charcoal border-stonebg hover:border-obsidian',
+                  ? 'bg-burgundy text-cream border-burgundy font-semibold'
+                  : 'bg-ivory text-charcoal border-cream-dark hover:border-burgundy',
               )}
             >
               {sz}
@@ -260,9 +260,12 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ scope }) => {
   );
 
   return (
-    <div className="bg-ivory min-h-screen">
+    <div className="bg-cream min-h-screen">
       {/* Dark Cinematic Collection Banner */}
-      <section className="hero-obsidian-stage text-ivory border-b border-champagne/25 relative overflow-hidden">
+      <section className={cn(
+        'text-cream border-b border-champagne/25 relative overflow-hidden',
+        scope === 'men' ? 'atelier-forest-stage' : 'hero-burgundy-stage',
+      )}>
         <div
           aria-hidden="true"
           className="pointer-events-none select-none absolute -right-4 bottom-0 font-display text-[18vw] leading-[0.78] uppercase text-stroke-ivory whitespace-nowrap"

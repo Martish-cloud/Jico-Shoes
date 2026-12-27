@@ -17,8 +17,8 @@ export const Toast: React.FC = () => {
         className={cn(
           'flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-luxury border text-xs tracking-wide font-medium',
           toast.tone === 'gold'
-            ? 'bg-obsidian text-champagne border-champagne/40'
-            : 'bg-charcoal text-ivory border-white/15',
+            ? 'bg-burgundy text-cream border-champagne/50'
+            : 'bg-forest text-cream border-sage/30',
         )}
       >
         <Check className="w-4 h-4 shrink-0" />

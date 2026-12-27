@@ -44,10 +44,10 @@ export const SearchOverlay: React.FC = () => {
         className="absolute inset-0 bg-obsidian/75 backdrop-blur-sm"
         onClick={closeSearch}
       />
-      <div className="relative bg-ivory border-b border-champagne/30 shadow-luxury max-h-[85vh] overflow-y-auto">
+      <div className="relative bg-cream border-b border-burgundy/25 shadow-luxury max-h-[85vh] overflow-y-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-          <div className="flex items-center gap-3 border-b-2 border-obsidian pb-3">
-            <Search className="w-5 h-5 text-champagne-dark shrink-0" />
+          <div className="flex items-center gap-3 border-b-2 border-burgundy pb-3">
+            <Search className="w-5 h-5 text-burgundy shrink-0" />
             <input
               ref={inputRef}
               type="text"

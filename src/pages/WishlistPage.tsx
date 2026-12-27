@@ -10,13 +10,13 @@ export const WishlistPage: React.FC = () => {
   const savedProducts = PRODUCTS.filter((p) => wishlist.includes(p.id));
 
   return (
-    <div className="bg-ivory min-h-screen py-12 sm:py-16">
+    <div className="bg-cream min-h-screen py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 border-b border-stonebg pb-6">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-champagne-muted">
-            Saved Locally in Browser
+        <div className="mb-10 border-b border-cream-dark pb-6">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-forest font-mono font-bold">
+            JICO SHOES · Saved Locally in Browser
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl text-obsidian mt-1">
+          <h1 className="font-display text-4xl sm:text-5xl text-burgundy mt-1">
             Your Wishlist ({savedProducts.length})
           </h1>
         </div>
@@ -33,7 +33,7 @@ export const WishlistPage: React.FC = () => {
             </p>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 bg-obsidian text-champagne px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors"
+              className="inline-flex items-center gap-2 bg-burgundy text-cream px-7 py-3.5 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-burgundy-dark transition-colors shadow-burgundy"
             >
               Browse Footwear
               <ArrowRight className="w-4 h-4" />

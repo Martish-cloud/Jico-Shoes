@@ -14,17 +14,17 @@ export function availabilityLabel(
     case 'in-stock-demo':
       return {
         label: 'Sample · Available',
-        tone: 'bg-emerald-950/10 text-emerald-900 border-emerald-900/20',
+        tone: 'bg-sage text-forest-dark border-forest/25',
       };
     case 'limited-demo':
       return {
         label: 'Sample · Limited',
-        tone: 'bg-champagne/20 text-obsidian border-champagne/40',
+        tone: 'bg-burgundy/10 text-burgundy border-burgundy/25',
       };
     case 'coming-soon':
       return {
         label: 'Preview Only',
-        tone: 'bg-obsidian/10 text-charcoal border-obsidian/20',
+        tone: 'bg-cream-dark text-charcoal border-charcoal/20',
       };
   }
 }

@@ -86,7 +86,7 @@ export const ProductDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-ivory min-h-screen">
+    <div className="bg-cream min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Breadcrumbs */}
         <nav className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-charcoal/55 mb-8">
@@ -287,8 +287,8 @@ export const ProductDetailPage: React.FC = () => {
                     className={cn(
                       'py-2.5 text-xs font-medium border transition-colors',
                       selectedSize === sz
-                        ? 'bg-obsidian text-champagne border-obsidian'
-                        : 'bg-white text-obsidian border-stonebg hover:border-obsidian',
+                        ? 'bg-burgundy text-cream border-burgundy'
+                        : 'bg-ivory text-charcoal border-cream-dark hover:border-burgundy',
                     )}
                   >
                     {sz}
@@ -325,7 +325,7 @@ export const ProductDetailPage: React.FC = () => {
                   addToCart(product, selectedSize, activeColor.name, quantity);
                   openCart();
                 }}
-                className="flex-1 min-w-[180px] h-12 bg-obsidian text-champagne text-xs uppercase tracking-[0.22em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors flex items-center justify-center gap-2"
+                className="flex-1 min-w-[180px] h-12 bg-burgundy text-cream text-xs uppercase tracking-[0.22em] font-semibold hover:bg-burgundy-dark transition-colors flex items-center justify-center gap-2 shadow-burgundy"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Add to Bag
@@ -337,8 +337,8 @@ export const ProductDetailPage: React.FC = () => {
                 className={cn(
                   'w-12 h-12 border flex items-center justify-center transition-colors',
                   wishlisted
-                    ? 'bg-obsidian text-champagne border-champagne'
-                    : 'bg-white text-obsidian border-stonebg hover:border-obsidian',
+                    ? 'bg-burgundy text-cream border-burgundy'
+                    : 'bg-ivory text-charcoal border-cream-dark hover:border-forest hover:text-forest',
                 )}
                 aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
               >

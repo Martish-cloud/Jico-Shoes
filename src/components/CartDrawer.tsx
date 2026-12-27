@@ -41,17 +41,17 @@ export const CartDrawer: React.FC = () => {
         className="absolute inset-0 bg-obsidian/65 backdrop-blur-sm"
         onClick={closeCart}
       />
-      <aside className="absolute inset-y-0 right-0 w-full max-w-md bg-ivory text-obsidian shadow-luxury flex flex-col border-l border-champagne/25">
+      <aside className="absolute inset-y-0 right-0 w-full max-w-md bg-cream text-charcoal shadow-luxury flex flex-col border-l border-cream-dark">
         {/* Header */}
-        <div className="px-6 py-5 bg-obsidian text-ivory flex items-center justify-between border-b border-champagne/20">
+        <div className="px-6 py-5 bg-burgundy text-cream flex items-center justify-between border-b border-champagne/30">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-champagne" />
-            <h2 className="font-display text-2xl tracking-wide">Your Bag</h2>
+            <ShoppingBag className="w-5 h-5 text-champagne-light" />
+            <h2 className="font-display text-2xl tracking-wide">JICO SHOES Bag</h2>
           </div>
           <button
             type="button"
             onClick={closeCart}
-            className="p-1.5 text-ivory/75 hover:text-champagne transition-colors"
+            className="p-1.5 text-cream/80 hover:text-champagne-light transition-colors"
             aria-label="Close shopping bag"
           >
             <X className="w-5 h-5" />
@@ -59,15 +59,15 @@ export const CartDrawer: React.FC = () => {
         </div>
 
         {/* Shipping demo meter */}
-        <div className="px-6 py-3 bg-stonebg/60 border-b border-stonebg">
-          <p className="text-[11px] text-charcoal/80 mb-1.5">
+        <div className="px-6 py-3 bg-sage/60 border-b border-sage-dark/50">
+          <p className="text-[11px] text-forest-dark font-medium mb-1.5">
             {remainingForFree > 0
               ? `Demo shipping note: Add ${formatPrice(remainingForFree)} more for complimentary shipping.`
               : 'Complimentary demo shipping unlocked.'}
           </p>
-          <div className="h-1 w-full bg-white rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-ivory rounded-full overflow-hidden">
             <div
-              className="h-full bg-champagne transition-all duration-500"
+              className="h-full bg-forest transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -183,14 +183,14 @@ export const CartDrawer: React.FC = () => {
               <Link
                 to="/cart"
                 onClick={closeCart}
-                className="py-3 text-center border border-obsidian text-obsidian text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-ivory transition-colors"
+                className="py-3 text-center border border-forest text-forest text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-forest hover:text-cream transition-colors"
               >
                 View Bag
               </Link>
               <Link
                 to="/checkout"
                 onClick={closeCart}
-                className="py-3 bg-obsidian text-champagne text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors flex items-center justify-center gap-1.5"
+                className="py-3 bg-burgundy text-cream text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-burgundy-dark transition-colors flex items-center justify-center gap-1.5"
               >
                 Checkout Demo
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -4,20 +4,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#101010',
-        void: '#0A0A0A',
-        charcoal: '#252525',
-        champagne: {
-          DEFAULT: '#D4AF65',
-          light: '#E8CE96',
-          dark: '#B89246',
-          muted: '#9C7E3E',
+        // Primary JICO SHOES Heritage Palette
+        burgundy: {
+          DEFAULT: '#702638',
+          light: '#8A3348',
+          dark: '#521A28',
+          deep: '#36101A',
         },
+        forest: {
+          DEFAULT: '#355B43',
+          light: '#457456',
+          dark: '#254030',
+          deep: '#192B20',
+        },
+        cream: {
+          DEFAULT: '#F4EBDD',
+          dark: '#E5D8C3',
+        },
+        // Supporting Neutrals & Accents
         ivory: {
-          DEFAULT: '#F7F5F0',
-          warm: '#F1EDE4',
+          DEFAULT: '#FBF8F2',
+          warm: '#F7F1E7',
         },
-        stonebg: '#EAE8E2',
+        charcoal: {
+          DEFAULT: '#252321',
+          soft: '#46413C',
+          deep: '#1B1615',
+        },
+        champagne: {
+          DEFAULT: '#B99A62',
+          light: '#D3BA8A',
+          dark: '#967947',
+          muted: '#84693B',
+        },
+        sage: {
+          DEFAULT: '#DCE5D9',
+          dark: '#C0CFBB',
+        },
+        // Legacy semantic aliases mapped to the unified Burgundy/Forest/Cream system
+        obsidian: '#252321',
+        void: '#1D1416',
+        stonebg: '#E4D8C4',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -25,10 +52,13 @@ export default {
         mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        luxury: '0 32px 80px -24px rgba(0, 0, 0, 0.45)',
-        gold: '0 14px 40px -12px rgba(212, 175, 101, 0.38)',
-        card: '0 18px 42px -20px rgba(16, 16, 16, 0.22)',
-        'card-3d': '0 30px 60px -24px rgba(16, 16, 16, 0.32), 0 0 0 1px rgba(212, 175, 101, 0.28)',
+        luxury: '0 32px 80px -24px rgba(37, 35, 33, 0.35)',
+        burgundy: '0 14px 36px -12px rgba(112, 38, 56, 0.38)',
+        forest: '0 14px 36px -12px rgba(53, 91, 67, 0.35)',
+        gold: '0 14px 40px -12px rgba(185, 154, 98, 0.35)',
+        card: '0 18px 42px -20px rgba(37, 35, 33, 0.18)',
+        'card-3d':
+          '0 28px 56px -22px rgba(112, 38, 56, 0.22), 0 0 0 1px rgba(185, 154, 98, 0.38)',
       },
       keyframes: {
         'fade-up': {
@@ -44,9 +74,9 @@ export default {
           '100%': { transform: 'translateX(-50%)' },
         },
         'pulse-ring': {
-          '0%': { transform: 'scale(0.96)', opacity: '0.6' },
-          '50%': { transform: 'scale(1.04)', opacity: '0.2' },
-          '100%': { transform: 'scale(0.96)', opacity: '0.6' },
+          '0%': { transform: 'scale(0.96)', opacity: '0.55' },
+          '50%': { transform: 'scale(1.04)', opacity: '0.22' },
+          '100%': { transform: 'scale(0.96)', opacity: '0.55' },
         },
         blink: {
           '0%, 49%': { opacity: '1' },

@@ -134,8 +134,8 @@ export const QuickViewModal: React.FC = () => {
                   className={cn(
                     'min-w-[42px] h-9 px-2 text-xs font-medium border transition-colors',
                     size === sz
-                      ? 'bg-obsidian text-champagne border-obsidian'
-                      : 'bg-ivory/60 text-obsidian border-stonebg hover:border-obsidian',
+                      ? 'bg-burgundy text-cream border-burgundy'
+                      : 'bg-ivory/60 text-charcoal border-cream-dark hover:border-burgundy',
                   )}
                 >
                   {sz}
@@ -153,7 +153,7 @@ export const QuickViewModal: React.FC = () => {
                 closeQuickView();
                 openCart();
               }}
-              className="flex-1 bg-obsidian text-ivory py-3 px-4 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-champagne hover:text-obsidian transition-colors flex items-center justify-center gap-2"
+              className="flex-1 bg-burgundy text-cream py-3 px-4 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-burgundy-dark transition-colors flex items-center justify-center gap-2 shadow-burgundy"
             >
               <ShoppingBag className="w-4 h-4" />
               Add to Bag
@@ -164,8 +164,8 @@ export const QuickViewModal: React.FC = () => {
               className={cn(
                 'w-11 h-11 border flex items-center justify-center transition-colors',
                 wishlisted
-                  ? 'border-champagne bg-obsidian text-champagne'
-                  : 'border-stonebg text-obsidian hover:border-obsidian',
+                  ? 'border-burgundy bg-burgundy text-cream'
+                  : 'border-cream-dark text-charcoal hover:border-forest hover:text-forest',
               )}
               aria-label="Toggle wishlist"
             >
@@ -176,7 +176,7 @@ export const QuickViewModal: React.FC = () => {
           <Link
             to={`/product/${quickViewProduct.slug}`}
             onClick={closeQuickView}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-champagne-dark hover:text-obsidian font-medium pt-1"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-forest hover:text-burgundy font-semibold pt-1"
           >
             View full details
             <ArrowRight className="w-3.5 h-3.5" />

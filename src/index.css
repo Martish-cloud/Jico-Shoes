@@ -2,18 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* JICO SHOES Official Theme System */
+  --jico-burgundy: #702638;
+  --jico-burgundy-dark: #521a28;
+  --jico-burgundy-deep: #36101a;
+  --jico-forest: #355b43;
+  --jico-forest-dark: #254030;
+  --jico-cream: #f4ebdd;
+  --jico-cream-dark: #e5d8c3;
+  --jico-ivory: #fbf8f2;
+  --jico-charcoal: #252321;
+  --jico-champagne: #b99a62;
+  --jico-sage: #dce5d9;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f7f5f0;
-    color: #101010;
+    background-color: var(--jico-cream);
+    color: var(--jico-charcoal);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   body {
     overflow-x: hidden;
     min-height: 100vh;
-    background-color: #f7f5f0;
+    background-color: var(--jico-cream);
+    color: var(--jico-charcoal);
   }
 
   h1,
@@ -24,28 +40,28 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #d4af65;
+    outline: 2px solid var(--jico-burgundy);
     outline-offset: 2px;
   }
 }
 
-/* Custom sleek scrollbar */
+/* Heritage Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: var(--jico-cream-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #e8ce96 0%, #b89246 100%);
+  background: linear-gradient(180deg, var(--jico-burgundy) 0%, var(--jico-forest) 100%);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4af65;
+  background: var(--jico-burgundy-dark);
 }
 
 /* ─── Kinetic Typography Primitives ───────────────────────────────────────── */
@@ -163,38 +179,39 @@
   transform: translateZ(34px);
 }
 
-/* Editorial champagne gold shimmer gradient */
-.gold-shimmer-text {
-  background: linear-gradient(100deg, #b89246 0%, #f1dcb0 38%, #d4af65 62%, #b89246 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Subtle obsidian studio hero stage */
+/* Heritage Burgundy & Muted Gold Hero Studio Stage */
+.hero-burgundy-stage,
 .hero-obsidian-stage {
   background:
-    radial-gradient(ellipse 60% 55% at 66% 48%, rgba(212, 175, 101, 0.22) 0%, rgba(212, 175, 101, 0.06) 36%, rgba(16, 16, 16, 0) 72%),
-    radial-gradient(ellipse 45% 40% at 14% 84%, rgba(212, 175, 101, 0.09) 0%, rgba(16, 16, 16, 0) 60%),
-    linear-gradient(180deg, #0b0b0b 0%, #101010 55%, #0c0c0c 100%);
+    radial-gradient(ellipse 60% 56% at 68% 48%, rgba(185, 154, 98, 0.22) 0%, rgba(112, 38, 56, 0.24) 38%, rgba(36, 12, 18, 0) 76%),
+    radial-gradient(ellipse 46% 42% at 12% 88%, rgba(53, 91, 67, 0.28) 0%, rgba(36, 12, 18, 0) 64%),
+    linear-gradient(155deg, #270e15 0%, #3d1520 52%, #1f1415 100%);
 }
 
-/* Subtle film grain texture overlay (very restrained, GPU friendly) */
+/* Rich Forest Green Editorial Stage */
+.atelier-forest-stage {
+  background:
+    radial-gradient(ellipse 56% 50% at 80% 36%, rgba(185, 154, 98, 0.16) 0%, rgba(53, 91, 67, 0) 68%),
+    linear-gradient(135deg, #192b20 0%, #254030 55%, #1d2d23 100%);
+}
+
+/* Restrained studio dot texture */
 .studio-grain {
-  background-image: radial-gradient(rgba(212, 175, 101, 0.11) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(185, 154, 98, 0.14) 0.55px, transparent 0.55px);
   background-size: 26px 26px;
 }
 
 /* Subtle outlined monumental watermark text */
+.text-stroke-cream,
 .text-stroke-ivory {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(247, 245, 240, 0.14);
+  -webkit-text-stroke: 1px rgba(244, 235, 221, 0.14);
 }
 
+.text-stroke-burgundy,
 .text-stroke-obsidian {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(16, 16, 16, 0.1);
+  -webkit-text-stroke: 1px rgba(112, 38, 56, 0.11);
 }
 
 /* Horizontal scrollbar hide utility */
